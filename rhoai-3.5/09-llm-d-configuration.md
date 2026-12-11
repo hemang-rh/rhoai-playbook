@@ -2,18 +2,23 @@
 
 **Scope:** RHOAI 3.5, NVIDIA GPUs. Target OCP 4.21 is not yet support-verified. Examples are not cluster-tested.
 
-Can be added after baseline. Install Connectivity Link and Leader Worker Set (cert-manager already installed). Enable the advanced KServe integration according to the installed DSC schema and official guide. Configure Gateway API first, then Connectivity Link authentication in the documented order. Verify GatewayClass and `openshift-ai-inference` Gateway in `openshift-ingress` for the documented default path. Confirm Programmed/Accepted conditions and authorization before deploying an LLMInferenceService.
+1. After the baseline is in place, confirm cert-manager is installed, then install Red Hat Connectivity Link and Leader Worker Set. Use the separate Red Hat AI Inference Helm stack with RHOAI-managed KServe only if an explicitly supported integration procedure covers that setup.
+2. Enable the advanced KServe integration using the installed DSC schema and the official guide. Configure Gateway API first, then configure Connectivity Link authentication in the documented order.
+3. For the documented default setup, verify the `GatewayClass` and the `openshift-ai-inference` Gateway in `openshift-ingress`. Confirm the `Programmed` and `Accepted` conditions and authorization before deploying an `LLMInferenceService`.
 
-Start with aggregated workers; then evaluate prefix-aware routing, multi-node or prefill/decode disaggregation. Plan GPU topology, RDMA/RoCE and NIC capacity before disaggregation. Do not install the separate Red Hat AI Inference Helm stack on top of RHOAI-managed KServe without an explicitly supported integration procedure. Feature maturity varies: topology selector, gateway discovery and request-volume autoscaling are Technology Preview per release notes; verify each feature independently.
+   ```sh
+   oc get gatewayclass
+   oc get gateway -A
+   oc api-resources | grep -Ei 'llminference|leaderworker|inferencepool|kuadrant'
+   ```
 
-```sh
-oc get gatewayclass
-oc get gateway -A
-oc api-resources | grep -Ei 'llminference|leaderworker|inferencepool|kuadrant'
-oc get llminferenceservice -A
-```
+4. Deploy aggregated workers using the official `LLMInferenceService` example for your version. Check reconciliation and export the reconciled deployment.
 
-Use the version-specific official LLMInferenceService example and export the reconciled deployment. No speculative llm-d CR manifest is supplied.
+   ```sh
+   oc get llminferenceservice -A
+   ```
+
+5. Evaluate prefix-aware routing, multi-node deployment, or prefill/decode disaggregation after validating aggregated workers. Plan GPU topology, RDMA/RoCE, and NIC capacity before disaggregating. Verify feature maturity independently. The release notes list topology selector, gateway discovery, and request-volume autoscaling as Technology Preview.
 
 ## References
 - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/installing_and_uninstalling_openshift_ai_self-managed/installing-and-deploying-openshift-ai_install

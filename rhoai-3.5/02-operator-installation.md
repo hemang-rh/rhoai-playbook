@@ -15,7 +15,11 @@
 | Service Mesh 3.x and OGX | conditional RAG/OGX or selected mesh architecture |
 | JobSet | trainer only |
 
-Install using Ecosystem > OperatorHub. Select vendor-supported catalog, channel and namespace for each; use manual approval if change control requires it. On OCP 4.21 the guide describes disabling the OLMv1 catalog to restore standard installation for dependency Operators; follow the OCP instructions rather than guessing a patch. Verify `oc get csv -A` and `oc get subscriptions -A`. Do not deploy standalone upstream KServe alongside managed KServe. Capture actual channels and versions for GitOps before authoring subscriptions.
+1. On OCP 4.21, follow the OCP guide’s instructions for disabling the OLMv1 catalog to restore standard installation for dependency Operators.
+2. In the OpenShift console, go to **Ecosystem > OperatorHub**. For each dependency Operator, select the vendor-supported catalog, channel, and namespace. Use manual approval if your change-control process requires it.
+3. Install the dependency Operators. If you use managed KServe, skip standalone upstream KServe.
+4. Verify the installed Operators and their subscriptions with `oc get csv -A` and `oc get subscriptions -A`.
+5. Record the actual channels and installed versions before writing the GitOps subscriptions.
 
 ## References
 - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/installing_and_uninstalling_openshift_ai_self-managed/installing-and-deploying-openshift-ai_install

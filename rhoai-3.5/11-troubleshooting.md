@@ -15,13 +15,16 @@
 | 503 | readiness, endpoints, gateway conditions, backend health |
 | llm-d routing failure | Gateway/HTTPRoute status, inference pool/EPP, worker readiness |
 
-```sh
-oc get events -n MODEL_NAMESPACE --sort-by=.lastTimestamp
-oc describe pod POD -n MODEL_NAMESPACE
-oc logs POD -n MODEL_NAMESPACE --all-containers --tail=200
-```
+1. Find the symptom in the table and inspect the corresponding resources.
+2. For model pod issues, check namespace events, pod details, and recent container logs. Avoid including secrets in diagnostic output.
 
-Avoid dumping secrets in diagnostics. Capture version and redacted evidence before escalation.
+   ```sh
+   oc get events -n MODEL_NAMESPACE --sort-by=.lastTimestamp
+   oc describe pod POD -n MODEL_NAMESPACE
+   oc logs POD -n MODEL_NAMESPACE --all-containers --tail=200
+   ```
+
+3. Record the relevant version information and redact diagnostic evidence before escalating.
 
 ## References
 - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/installing_and_uninstalling_openshift_ai_self-managed/installing-and-deploying-openshift-ai_install
