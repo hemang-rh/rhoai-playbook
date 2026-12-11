@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: inference-demo
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: inference-demo
+spec:
+  hard:
+    requests.nvidia.com/gpu: "2"

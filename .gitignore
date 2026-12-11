@@ -1,0 +1,77 @@
+# macOS / Windows metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# IDE and editor local state
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local environment and credentials (keep sanitized examples)
+.env
+.env.*
+!.env.example
+!.env.sample
+.kube/
+kubeconfig
+kubeconfig.*
+!kubeconfig.example
+.kubeconfig
+.aws/
+.config/gcloud/
+credentials.json
+service-account-key.json
+pull-secret*.json
+auth.json
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+secret.local.yaml
+secret.local.yml
+*.local.yaml
+*.local.yml
+
+# Python and tooling caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+
+# Generated output, logs and local benchmark results
+*.log
+*.tmp
+*.bak
+.cache/
+build/
+dist/
+output/
+results/
+artifacts/
+*.zip
+
+# Downloaded model weights and local model caches
+models/
+model-cache/
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+
+.DS_Store
+
+# Keep Markdown, deployment YAML, shell scripts and sanitized examples tracked.
+# .gitignore is not a secret scanner and does not untrack existing files.

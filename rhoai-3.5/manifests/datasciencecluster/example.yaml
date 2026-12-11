@@ -1,0 +1,11 @@
+# Illustrative minimal new DSC; validate against generated 3.5 schema.
+apiVersion: datasciencecluster.opendatahub.io/v2
+kind: DataScienceCluster
+metadata:
+  name: default-dsc
+spec:
+  components:
+    dashboard:
+      managementState: Managed
+    kserve:
+      managementState: Managed
